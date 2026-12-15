@@ -1,0 +1,9 @@
+.lab/
+__pycache__/
+.venv/
+*.pyc
+GOAL.md
+REPORT.md
+RESULT.md
+build/
+dist/
