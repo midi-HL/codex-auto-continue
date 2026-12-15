@@ -1,0 +1,1721 @@
+{
+  "sha256": "33d98dbbc91f43e56d0b9cad40bb775f189e53f8924d2cbfa108d4cba7467ff0",
+  "source": "codex-proxy-go/main.go",
+  "mock_reject_at": 100,
+  "window_probe_requests": 102,
+  "window_probe_records": 7,
+  "records": [
+    {
+      "case": "default-89",
+      "input": {
+        "runs": 89,
+        "items": 183,
+        "bytes": 14817,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 89,
+          "items": 183,
+          "bytes": 14817,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 1,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "compact-89",
+      "input": {
+        "runs": 89,
+        "items": 183,
+        "bytes": 14817,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 89,
+          "items": 183,
+          "bytes": 14817,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 2,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses/compact",
+      "client_http": 200,
+      "events": []
+    },
+    {
+      "case": "direct-mock-89",
+      "input": {
+        "runs": 89,
+        "items": 183,
+        "bytes": 14817,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 89,
+          "items": 183,
+          "bytes": 14817,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 0,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "default-90",
+      "input": {
+        "runs": 90,
+        "items": 185,
+        "bytes": 14979,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 90,
+          "items": 185,
+          "bytes": 14979,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 4,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "compact-90",
+      "input": {
+        "runs": 90,
+        "items": 185,
+        "bytes": 14979,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 90,
+          "items": 185,
+          "bytes": 14979,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 5,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses/compact",
+      "client_http": 200,
+      "events": []
+    },
+    {
+      "case": "direct-mock-90",
+      "input": {
+        "runs": 90,
+        "items": 185,
+        "bytes": 14979,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 90,
+          "items": 185,
+          "bytes": 14979,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 0,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "default-91",
+      "input": {
+        "runs": 91,
+        "items": 187,
+        "bytes": 15141,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 30,
+          "items": 66,
+          "bytes": 9195,
+          "pairs": 1,
+          "blocks": 4,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 6,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "compact-91",
+      "input": {
+        "runs": 91,
+        "items": 187,
+        "bytes": 15141,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 91,
+          "items": 187,
+          "bytes": 15141,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 7,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses/compact",
+      "client_http": 200,
+      "events": []
+    },
+    {
+      "case": "direct-mock-91",
+      "input": {
+        "runs": 91,
+        "items": 187,
+        "bytes": 15141,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 91,
+          "items": 187,
+          "bytes": 15141,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 0,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "default-99",
+      "input": {
+        "runs": 99,
+        "items": 203,
+        "bytes": 16437,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 30,
+          "items": 66,
+          "bytes": 9659,
+          "pairs": 1,
+          "blocks": 4,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 8,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "compact-99",
+      "input": {
+        "runs": 99,
+        "items": 203,
+        "bytes": 16437,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 99,
+          "items": 203,
+          "bytes": 16437,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 9,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses/compact",
+      "client_http": 200,
+      "events": []
+    },
+    {
+      "case": "direct-mock-99",
+      "input": {
+        "runs": 99,
+        "items": 203,
+        "bytes": 16437,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 99,
+          "items": 203,
+          "bytes": 16437,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 0,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "default-100",
+      "input": {
+        "runs": 100,
+        "items": 205,
+        "bytes": 16599,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 30,
+          "items": 66,
+          "bytes": 9717,
+          "pairs": 1,
+          "blocks": 4,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 10,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "compact-100",
+      "input": {
+        "runs": 100,
+        "items": 205,
+        "bytes": 16599,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 100,
+          "items": 205,
+          "bytes": 16599,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 11,
+          "http": 400
+        }
+      ],
+      "path": "/v1/responses/compact",
+      "client_http": 400,
+      "events": []
+    },
+    {
+      "case": "direct-mock-100",
+      "input": {
+        "runs": 100,
+        "items": 205,
+        "bytes": 16599,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 100,
+          "items": 205,
+          "bytes": 16599,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 0,
+          "http": 400
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 400,
+      "events": []
+    },
+    {
+      "case": "default-105",
+      "input": {
+        "runs": 105,
+        "items": 215,
+        "bytes": 17409,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 30,
+          "items": 66,
+          "bytes": 10007,
+          "pairs": 1,
+          "blocks": 4,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 12,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "compact-105",
+      "input": {
+        "runs": 105,
+        "items": 215,
+        "bytes": 17409,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 105,
+          "items": 215,
+          "bytes": 17409,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 13,
+          "http": 400
+        }
+      ],
+      "path": "/v1/responses/compact",
+      "client_http": 400,
+      "events": []
+    },
+    {
+      "case": "direct-mock-105",
+      "input": {
+        "runs": 105,
+        "items": 215,
+        "bytes": 17409,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 105,
+          "items": 215,
+          "bytes": 17409,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 0,
+          "http": 400
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 400,
+      "events": []
+    },
+    {
+      "case": "items-600",
+      "input": {
+        "runs": 40,
+        "items": 600,
+        "bytes": 50139,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 40,
+          "items": 600,
+          "bytes": 50139,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 14,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "items-601",
+      "input": {
+        "runs": 40,
+        "items": 601,
+        "bytes": 50223,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 30,
+          "items": 580,
+          "bytes": 49350,
+          "pairs": 2,
+          "blocks": 1,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 15,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "single-huge-result",
+      "input": {
+        "runs": 105,
+        "items": 215,
+        "bytes": 1065985,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 30,
+          "items": 66,
+          "bytes": 1058583,
+          "pairs": 1,
+          "blocks": 4,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 16,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "one-result-few-runs",
+      "input": {
+        "runs": 8,
+        "items": 21,
+        "bytes": 1050271,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 8,
+          "items": 21,
+          "bytes": 1050271,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 17,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "delayed-65",
+      "input": {
+        "runs": 105,
+        "items": 217,
+        "bytes": 17564,
+        "pairs": 4,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 40,
+          "items": 88,
+          "bytes": 11202,
+          "pairs": 2,
+          "blocks": 4,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 18,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "delayed-3",
+      "input": {
+        "runs": 105,
+        "items": 217,
+        "bytes": 17564,
+        "pairs": 4,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 102,
+          "items": 210,
+          "bytes": 17434,
+          "pairs": 3,
+          "blocks": 1,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 19,
+          "http": 400
+        },
+        {
+          "runs": 102,
+          "items": 210,
+          "bytes": 17596,
+          "pairs": 3,
+          "blocks": 2,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 20,
+          "http": 400
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 400,
+      "events": []
+    },
+    {
+      "case": "sse-pre-output",
+      "input": {
+        "runs": 90,
+        "items": 185,
+        "bytes": 14979,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 90,
+          "items": 185,
+          "bytes": 14979,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 21,
+          "fault": "before",
+          "http": 200
+        },
+        {
+          "runs": 30,
+          "items": 65,
+          "bytes": 9045,
+          "pairs": 1,
+          "blocks": 3,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 22,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "sse-after-tool",
+      "input": {
+        "runs": 90,
+        "items": 185,
+        "bytes": 14979,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 90,
+          "items": 185,
+          "bytes": 14979,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 23,
+          "fault": "tool",
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_item.done",
+        "error"
+      ]
+    },
+    {
+      "case": "sse-after-text",
+      "input": {
+        "runs": 90,
+        "items": 185,
+        "bytes": 14979,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 90,
+          "items": 185,
+          "bytes": 14979,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 24,
+          "fault": "text",
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "error"
+      ]
+    },
+    {
+      "case": "sse-after-arguments",
+      "input": {
+        "runs": 90,
+        "items": 185,
+        "bytes": 14979,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 90,
+          "items": 185,
+          "bytes": 14979,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 25,
+          "fault": "arguments",
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.function_call_arguments.delta",
+        "error"
+      ]
+    },
+    {
+      "case": "nonstream-after-tool",
+      "input": {
+        "runs": 90,
+        "items": 185,
+        "bytes": 14979,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 90,
+          "items": 185,
+          "bytes": 14979,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 26,
+          "fault": "tool",
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 502,
+      "events": []
+    },
+    {
+      "case": "shape-early-summary",
+      "input": {
+        "runs": 90,
+        "items": 185,
+        "bytes": 14979,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 90,
+          "items": 185,
+          "bytes": 14979,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 27,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "shape-early-answer",
+      "input": {
+        "runs": 0,
+        "items": 98,
+        "bytes": 7738,
+        "pairs": 0,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 0,
+          "items": 98,
+          "bytes": 7738,
+          "pairs": 0,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 27,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "shape-late-summary",
+      "input": {
+        "runs": 105,
+        "items": 215,
+        "bytes": 17409,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 30,
+          "items": 66,
+          "bytes": 10007,
+          "pairs": 1,
+          "blocks": 4,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 28,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "shape-late-answer",
+      "input": {
+        "runs": 105,
+        "items": 221,
+        "bytes": 17873,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 30,
+          "items": 72,
+          "bytes": 10471,
+          "pairs": 1,
+          "blocks": 4,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 28,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "window-1",
+      "input": {
+        "runs": 8,
+        "items": 21,
+        "bytes": 1695,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 8,
+          "items": 21,
+          "bytes": 1695,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 29,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "window-79",
+      "input": {
+        "runs": 8,
+        "items": 21,
+        "bytes": 1695,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 8,
+          "items": 21,
+          "bytes": 1695,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 29,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "window-80",
+      "input": {
+        "runs": 90,
+        "items": 185,
+        "bytes": 14979,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 90,
+          "items": 185,
+          "bytes": 14979,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 29,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "window-81",
+      "input": {
+        "runs": 0,
+        "items": 1,
+        "bytes": 85,
+        "pairs": 0,
+        "blocks": 0,
+        "markers": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 0,
+          "items": 1,
+          "bytes": 85,
+          "pairs": 0,
+          "blocks": 0,
+          "markers": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "window": 30,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "window-82",
+      "input": {
+        "runs": 8,
+        "items": 21,
+        "bytes": 1695,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 8,
+          "items": 21,
+          "bytes": 1695,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 30,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "window-100",
+      "input": {
+        "runs": 8,
+        "items": 21,
+        "bytes": 1695,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 8,
+          "items": 21,
+          "bytes": 1695,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 30,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "window-102",
+      "input": {
+        "runs": 8,
+        "items": 21,
+        "bytes": 1695,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 8,
+          "items": 21,
+          "bytes": 1695,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 30,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "reactive-99",
+      "input": {
+        "runs": 99,
+        "items": 203,
+        "bytes": 16437,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 99,
+          "items": 203,
+          "bytes": 16437,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 31,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "reactive-100",
+      "input": {
+        "runs": 100,
+        "items": 205,
+        "bytes": 16599,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 100,
+          "items": 205,
+          "bytes": 16599,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 32,
+          "http": 400
+        },
+        {
+          "runs": 30,
+          "items": 66,
+          "bytes": 9717,
+          "pairs": 1,
+          "blocks": 4,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 33,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    },
+    {
+      "case": "reactive-105",
+      "input": {
+        "runs": 105,
+        "items": 215,
+        "bytes": 17409,
+        "pairs": 3,
+        "blocks": 0,
+        "markers": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "attempts": [
+        {
+          "runs": 105,
+          "items": 215,
+          "bytes": 17409,
+          "pairs": 3,
+          "blocks": 0,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 34,
+          "http": 400
+        },
+        {
+          "runs": 30,
+          "items": 66,
+          "bytes": 10007,
+          "pairs": 1,
+          "blocks": 4,
+          "markers": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "window": 35,
+          "http": 200
+        }
+      ],
+      "path": "/v1/responses",
+      "client_http": 200,
+      "events": [
+        "response.output_text.delta",
+        "response.completed"
+      ]
+    }
+  ]
+}
