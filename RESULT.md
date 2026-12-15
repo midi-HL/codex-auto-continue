@@ -87,3 +87,7 @@ Telegram 新版交付摘要已发送成功，`message_id 703`。此前 `message_
 最终状态核对：本地 `main` 干净，笔记本仅后台源码更新且哈希匹配，公开仓库保留完整本地提交历史，当前公开内容包含本最终报告和 Telegram 交付回执。平台重置前最后一次本地提交调用成功；本轮最终 GitHub MCP 读回曾在获取手机令牌时超时，随后以公开只读端点确认 `main` 与本地 `35c7889c8832e43d1648a02a2005dd74f628e2ea` 一致，并核验 Raw `RESULT.md` 已含当时最新章节。没有额外发布 tag/release，没有真实模型请求、GUI、模拟器、重复安装或重复部署。
 
 截至此处已无待执行的安装或发布动作。压缩逻辑继续限定 Xingchi 双重 provider 匹配，适用范围没有更改。
+
+## 2026-12-16 06:40 +08 post-reset verification
+
+最终恢复回合再次只读核验笔记本。`guard.py` SHA-256 为 `69310d0042147e8295ae76e6c2bf7a6fac7b2168712b7b6e7f2c5b3ee9c2c1b5`，`history.py` 为 `1e5bb752de7d47dd371aa0f3e712d59b71e49fce21c8edfa3279067a41036ea1`；与工作区相同。Windows 独立 Python 仍可导入 `websockets 16.1.1`，源码编译通过。未发现与该独立入口相关的运行进程。此次只读复核没有重复部署或启动应用。
