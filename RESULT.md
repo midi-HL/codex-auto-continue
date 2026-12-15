@@ -52,3 +52,14 @@ GitHub MCP 可由 `python3 ../scripts/ghmcp-phone.py` 调用。认证账户是 `
 当前离线验证：`.lab/venv/bin/ruff check ...` 通过，`python -m unittest -v test_history test_guard` 31 项通过，`proxy_lab/verify.py --check` 的 43 个保存检查点通过，Python 编译检查、`bash -n install-local.sh`、`git diff --check` 通过。未进行新的真实模型调用。
 
 仍待完成的原计划事项：提交本次安装器和交接文档修改；随后仅在确认目标仍为旧版后，用 SSH 后台把新源码部署到笔记本并运行本地 `--check`，不启动 GUI；最后通过已有 GitHub MCP 创建公开仓库并读回提交和文件，发送一条包含新交付状态的 Telegram 更新。GitHub 当前无 remote、无 tag、无本地发布记录，因此这些动作尚未重复执行。
+
+## 2026-12-16 05:18 +08 delivery update
+
+完成 `2177e25` 后按上次交接继续，未发模型请求，也没有启动模拟器或桌面窗口。
+
+- 笔记本旧版状态经 SSH 复核后，后台更新了 `guard.py` 与 `history.py`。旧源码已按 SHA 前缀备份，`start.py`、启动器、独立配置和密钥均未改动。更新后 SHA-256 分别为 `69310d0042147e8295ae76e6c2bf7a6fac7b2168712b7b6e7f2c5b3ee9c2c1b5` 和 `1e5bb752de7d47dd371aa0f3e712d59b71e49fce21c8edfa3279067a41036ea1`，与工作区源码一致。远端隔离 Python 可导入 `websockets 16.1.1`，两份源码编译检查通过。未运行 launcher `--check`，因为该检查还需要从现有终端继承星驰密钥，避免读取或打印凭据。
+- 一次 SSH 标准输入传输探针未传入数据，曾短暂把两个远端源码目标写为空文件。发现后没有运行入口，立即从刚创建的备份恢复并核对旧哈希。改用 SFTP 临时文件传输、SHA 校验后再替换，最终状态已验证。这个故障和恢复过程保留在此供审计。
+- GitHub MCP 认证账户核实为 `midi-HL`。搜索 `user:midi-HL codex-auto-continue` 返回 0 个同名仓库后，已创建公开仓库 `midi-HL/codex-auto-continue`。仓库尚无源码推送，需在本次最终文档提交后推送并读回确认。推送范围只限 `git ls-files` 中源码、README、测试、`evidence/` 和 Windows 安装文件，不包含 `GOAL.md`、`.lab/`、缓存、原始 rollout 或密钥。
+- Telegram `telegram-ready` 回执 `message_id 660` 是旧安装通知，不代表当前 provider gate 和本次部署通知已发送。当前增量交付通知尚未发送，待 GitHub 推送和读回成功后只发送一次。
+
+提前压缩仍由 thread provider 与 rollout provider 双重门控，只在 `xingchi` 两边一致时触发。本次部署没有改这个范围，也没有因当前 12zx CLI 配置而对其他站点启用提前压缩。
