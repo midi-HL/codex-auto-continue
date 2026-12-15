@@ -71,3 +71,11 @@ GitHub MCP 可由 `python3 ../scripts/ghmcp-phone.py` 调用。认证账户是 `
 已用 Git 的原始提交历史推送到公开仓库 `midi-HL/codex-auto-continue` 的 `main`，保留项目提交链，没有用文件快照重建历史。GitHub MCP `list_commits` 读回最新 SHA `af936df23b40b10385ec31bc4dc88b72e8ac2374`，后续提交链中包含 `2177e254`、`5b50e08a`、`ae43b2f4`、`92979b36`。`RESULT.md` 远端 blob SHA 为 `14ac28a94e41fa4614c227e40872f214f2f465d0`，与本地 `git hash-object RESULT.md` 完全一致。
 
 推送前对全部 24 个已跟踪文件（合计 170,580 字节）进行公开文件扫描，通过。未跟踪/忽略的 `GOAL.md`、`.lab/`、缓存与原始 rollout 未上传。尚需把本次公开推送读回证据和最终 Telegram 回执补进本文件，再提交并同步最后一个记录提交。
+
+## 2026-12-16 06:30 +08 release verification
+
+已将 `2d51efb4941baba3cff1d31eb69fe40a36867e5f` 推送到 GitHub `main` 并读回确认。远端提交列表以该 SHA 开头，并保留至 `92979b36` 的既有历史。对 `af936df` 时的 `RESULT.md` 读回确认，GitHub 返回 blob SHA `14ac28a94e41fa4614c227e40872f214f2f465d0`，与当时本地 `git hash-object` 一致；后续新增的本 checkpoint 提交已再次推送。
+
+交付现状：本机新版本入口此前已安装并核实；辰星笔记本 `guard.py`、`history.py` 已通过 SSH/SFTP 安全更新并哈希一致；31 项回归、43 个代理检查点、Ruff、编译和隔离安装器回退均通过。用户原有“提前压缩仅用于星驰且星驰暂停时停用”的限制保持不变，未发送模型请求或启动 GUI。
+
+最终只剩一条新的 Telegram 交付通知待发送。既有 `telegram-ready` 的 message id 660 是旧版本安装通知，不重复发送。新通知将在最终 RESULT 提交推送并读回成功后发送一次，回执再补记到 RESULT。
