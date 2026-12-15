@@ -1,4 +1,5 @@
 """Local Codex TUI -> app-server bridge. No terminal input synthesis."""
+
 import asyncio
 import contextlib
 import json
@@ -7,11 +8,13 @@ from pathlib import Path
 import secrets
 import shutil
 import sys
+import subprocess
 import tempfile
 import time
 
 from history import Rollout
 from websockets.asyncio.server import serve
+
 if os.name != "nt":
     from websockets.asyncio.server import unix_serve
 from websockets.exceptions import ConnectionClosed
@@ -28,11 +31,15 @@ def audit(event, **fields):
     path = os.getenv("CODEX_GUARD_AUDIT")
     if path:
         with open(path, "a", encoding="utf-8") as file:
-            print(json.dumps(dict(ts=round(time.time(), 3), event=event, **fields)), file=file)
+            print(
+                json.dumps(dict(ts=round(time.time(), 3), event=event, **fields)),
+                file=file,
+            )
 
 
 class Gate:
     """One in-memory hold, tied to exactly one thread and one compaction turn."""
+
     def __init__(self, packet, rollout):
         self.packet = packet
         self.rollout = rollout
@@ -52,15 +59,28 @@ class Bridge:
         self.active = set()
         self.gates = {}
         self.seen = set()
+        self.submitting = {}
+        self.internal = set()
 
     async def write(self, packet):
         self.proc.stdin.write((json.dumps(packet, ensure_ascii=False) + "\n").encode())
         await self.proc.stdin.drain()
 
     async def reject(self, packet, reason):
+        if "id" not in packet:
+            return
         audit("reject", reason=reason)
-        await self.ws.send(json.dumps({"id": packet["id"], "error": {
-            "code": -32001, "message": f"Auto-compact: {reason}. Input was not submitted. Check task state before resubmitting."}}))
+        await self.ws.send(
+            json.dumps(
+                {
+                    "id": packet["id"],
+                    "error": {
+                        "code": -32001,
+                        "message": f"Auto-compact: {reason}. This submission was blocked. An earlier request may have run. Check task state before resubmitting.",
+                    },
+                }
+            )
+        )
 
     def take(self, gate):
         if self.gates.get(gate.rollout.thread) is not gate:
@@ -94,6 +114,8 @@ class Bridge:
         key = (tid, params.get("clientUserMessageId") or packet["id"])
         if key in self.seen:
             return await self.reject(packet, "duplicate input")
+        if tid in self.active or tid in self.submitting.values():
+            return await self.reject(packet, "thread already active")
         self.seen.add(key)
         roll = self.threads.get(tid)
         if not roll and tid and all(c in "0123456789abcdef-" for c in tid):
@@ -102,23 +124,46 @@ class Bridge:
             if path:
                 self.register(dict(id=tid, path=path))
                 roll = self.threads.get(tid)
-        if roll and tid not in self.active:
+        if roll and roll.path.exists():
             try:
                 valid = roll.refresh()
             except (OSError, ValueError, TypeError, KeyError, AttributeError):
                 return await self.reject(packet, "cannot verify rollout")
             w = roll.window
             reason = w.reason(LIMIT, TOKEN_LIMIT)
-            audit("check", runs=w.runs, tokens=w.tokens, ready=valid, reason=reason,
-                  pending=len(w.pending), uncertain=w.uncertain, unsupported=w.unsupported)
+            audit(
+                "check",
+                runs=w.runs,
+                tokens=w.tokens,
+                ready=valid,
+                reason=reason,
+                pending=len(w.pending),
+                uncertain=w.uncertain,
+                unsupported=w.unsupported,
+            )
             if not valid:
                 return await self.reject(packet, "thread busy or rollout incomplete")
             if reason:
+                if params.get("toolOutput") or params.get("parentTurnId"):
+                    return await self.reject(
+                        packet, "cannot compact an unfinished turn"
+                    )
                 gate = self.gates[tid] = Gate(packet, roll)
+                self.internal.add(gate.rpc)
                 gate.timer = asyncio.create_task(self.expire(gate))
                 audit("compact", runs=w.runs, reason=reason)
-                return await self.write({"id":gate.rpc,"method":"thread/compact/start","params":{"threadId":tid}})
+                return await self.write(
+                    {
+                        "id": gate.rpc,
+                        "method": "thread/compact/start",
+                        "params": {"threadId": tid},
+                    }
+                )
+        await self.submit(packet)
+
+    async def submit(self, packet):
         self.pending[packet["id"]] = "turn/start"
+        self.submitting[packet["id"]] = packet["params"]["threadId"]
         await self.write(packet)
 
     async def release(self, gate):
@@ -130,36 +175,58 @@ class Bridge:
             if self.gates.get(roll.thread) is not gate:
                 return
             try:
-                if (roll.refresh() and roll.compactions == gate.before + 1 and roll.summary_ok
-                        and roll.last_complete == gate.turn and not roll.window.runs):
+                if (
+                    roll.refresh()
+                    and roll.compactions == gate.before + 1
+                    and roll.summary_ok
+                    and roll.last_complete == roll.summary_turn == gate.turn
+                    and not (
+                        roll.window.runs
+                        or roll.window.pending
+                        or roll.window.uncertain
+                        or roll.window.unsupported
+                        or roll.window.jobs
+                    )
+                ):
                     break
             except (OSError, ValueError, TypeError, KeyError, AttributeError):
-                break
-            await asyncio.sleep(.05)
+                return await self.stop(gate, "cannot verify committed summary")
+            await asyncio.sleep(0.05)
         else:
             return await self.stop(gate, "no committed summary")
-        if not (roll.summary_ok and roll.last_complete == gate.turn and not roll.window.runs
-                and roll.compactions == gate.before + 1):
-            return await self.stop(gate, "invalid summary")
         if not self.take(gate):
             return
         packet = gate.packet
         params = packet["params"]
         # Keep original attachments, message IDs, prompts and approval settings intact.
-        params["additionalContext"] = {**(params.get("additionalContext") or {}),
-            "auto-continue": {"kind": "application", "value": gate.memo}}
-        self.pending[packet["id"]] = "turn/start"
+        params["additionalContext"] = {
+            **(params.get("additionalContext") or {}),
+            "auto-continue": {"kind": "application", "value": gate.memo},
+        }
         audit("release", runs=roll.window.runs)
-        await self.write(packet)
+        await self.submit(packet)
 
     async def incoming(self, packet):
         method = packet.get("method")
         tid = (packet.get("params") or {}).get("threadId")
         gate = self.gates.get(tid)
         if gate:
-            if method in ("turn/interrupt","thread/unsubscribe","thread/archive","thread/rollback"):
+            if method in (
+                "turn/interrupt",
+                "thread/unsubscribe",
+                "thread/archive",
+                "thread/rollback",
+            ):
                 await self.stop(gate, "cancelled")
-            elif method in ("turn/start","turn/steer","thread/compact/start","thread/injectItems","thread/queue/add"):
+            elif method in (
+                "turn/start",
+                "turn/steer",
+                "thread/compact/start",
+                "thread/injectItems",
+                "thread/queue/add",
+                "thread/queue/start",
+                "thread/queue/update",
+            ):
                 return await self.reject(packet, "summary in progress")
         if method == "turn/start" and "id" in packet:
             return await self.start(packet)
@@ -183,14 +250,30 @@ class Bridge:
         method = packet.get("method")
         if not method:
             rid = packet.get("id")
-            for gate in self.gates.values():
-                if gate.rpc == rid:
-                    if "error" in packet or "result" not in packet:
-                        return await self.stop(gate,"compact RPC failed")
-                    gate.ack = True
-                    return
+            if rid in self.internal:
+                self.internal.discard(rid)
+                for gate in list(self.gates.values()):
+                    if gate.rpc == rid:
+                        if "error" in packet or not isinstance(
+                            packet.get("result"), dict
+                        ):
+                            return await self.stop(gate, "compact RPC failed")
+                        gate.ack = True
+                return
+            submitted = self.submitting.pop(rid, None)
+            if (
+                submitted
+                and ((packet.get("result") or {}).get("turn") or {}).get("status")
+                == "inProgress"
+            ):
+                self.active.add(submitted)
             request = self.pending.pop(rid, None)
-            if request in ("thread/start","thread/resume","thread/read","thread/fork"):
+            if request in (
+                "thread/start",
+                "thread/resume",
+                "thread/read",
+                "thread/fork",
+            ):
                 self.register((packet.get("result") or {}).get("thread") or {})
         params = packet.get("params") or {}
         tid = params.get("threadId")
@@ -202,24 +285,34 @@ class Bridge:
         if method == "turn/completed":
             self.active.discard(tid)
             audit("terminal", status=turn.get("status"))
-        await self.ws.send(json.dumps(packet,ensure_ascii=False))
+        await self.ws.send(json.dumps(packet, ensure_ascii=False))
         gate = self.gates.get(tid)
         if not gate:
             return
         if method == "turn/started":
             if gate.turn or not turn.get("id"):
-                return await self.stop(gate,"unexpected turn")
+                return await self.stop(gate, "unexpected turn")
             gate.turn = turn["id"]
-        elif method == "item/completed" and params.get("turnId") == gate.turn:
+        elif method == "error" and not params.get("willRetry"):
+            await self.stop(gate, "summary stream failed")
+        elif (
+            method == "item/completed"
+            and gate.turn
+            and params.get("turnId") == gate.turn
+        ):
             kind = params["item"].get("type")
             if kind == "contextCompaction":
                 gate.compacted = True
-            elif kind not in ("reasoning","agentMessage"):
-                await self.stop(gate,"unexpected item during summary")
+            elif kind not in ("reasoning", "agentMessage"):
+                await self.stop(gate, "unexpected item during summary")
         elif method == "turn/completed":
-            if (not gate.turn or turn.get("id") != gate.turn or turn.get("status") != "completed"
-                    or turn.get("error")):
-                return await self.stop(gate,"summary failed or interrupted")
+            if (
+                not gate.turn
+                or turn.get("id") != gate.turn
+                or turn.get("status") != "completed"
+                or turn.get("error")
+            ):
+                return await self.stop(gate, "summary failed or interrupted")
             await self.release(gate)
 
     async def server(self):
@@ -240,26 +333,61 @@ async def shutdown(proc):
 async def main(args):
     if not CLI:
         raise SystemExit("Set CODEX_BIN to the Codex CLI executable")
-    options = ["-c", f"model_auto_compact_token_limit={TOKEN_LIMIT}",
-               "-c", "compact_prompt=" + json.dumps(PROMPT)]
+    options = [
+        "-c",
+        f"model_auto_compact_token_limit={TOKEN_LIMIT}",
+        "-c",
+        "compact_prompt=" + json.dumps(PROMPT),
+    ]
+    if os.getenv("CODEX_GUARD_ASTRA") == "1":
+        options += [
+            "-c",
+            'model_reasoning_effort="max"',
+            "-c",
+            'model="gpt-6.3-astra"',
+            "-c",
+            "model_providers.xingchi.stream_max_retries=0",
+            "-c",
+            "model_providers.xingchi.request_max_retries=0",
+        ]
     with tempfile.TemporaryDirectory(prefix="cg-") as tmp:
         connected = False
-        token = secrets.token_urlsafe(32) if os.name == "nt" else None
+        token = (
+            secrets.token_urlsafe(32)
+            if os.name == "nt" or os.getenv("CODEX_GUARD_TCP") == "1"
+            else None
+        )
+
         async def attach(ws):
             nonlocal connected
-            if token and ws.request.headers.get_all("Authorization") != ["Bearer " + token]:
+            if token and ws.request.headers.get_all("Authorization") != [
+                "Bearer " + token
+            ]:
                 await ws.close(code=1008)
                 return
             if connected:
                 await ws.close()
                 return
             connected = True
-            proc = await asyncio.create_subprocess_exec(CLI, "app-server", "--stdio", *options,
-                stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE, limit=128<<20)
+            proc = await asyncio.create_subprocess_exec(
+                CLI,
+                "app-server",
+                "--stdio",
+                *options,
+                creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
+                stdin=asyncio.subprocess.PIPE,
+                stdout=asyncio.subprocess.PIPE,
+                limit=128 << 20,
+            )
             bridge = Bridge(ws, proc)
-            tasks = [asyncio.create_task(bridge.client()), asyncio.create_task(bridge.server())]
+            tasks = [
+                asyncio.create_task(bridge.client()),
+                asyncio.create_task(bridge.server()),
+            ]
             try:
-                done, rest = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+                done, rest = await asyncio.wait(
+                    tasks, return_when=asyncio.FIRST_COMPLETED
+                )
                 for task in done:
                     with contextlib.suppress(ConnectionClosed):
                         task.result()
@@ -269,16 +397,26 @@ async def main(args):
                 bridge.clear()
                 proc.stdin.close()
                 await shutdown(proc)
+
         path = str(Path(tmp) / "rpc")
-        opts = dict(max_size=128<<20, ping_interval=None)
-        listener = serve(attach, "127.0.0.1", 0, **opts) if token else unix_serve(attach, path=path, **opts)
+        opts = dict(max_size=128 << 20, ping_interval=None)
+        listener = (
+            serve(attach, "127.0.0.1", 0, **opts)
+            if token
+            else unix_serve(attach, path=path, **opts)
+        )
         async with listener as endpoint:
             env = os.environ.copy()
             remote = ["--remote", "unix://" + path]
             if token:
                 port = endpoint.sockets[0].getsockname()[1]
                 env["CODEX_GUARD_CONNECTION"] = token
-                remote = ["--remote", f"ws://127.0.0.1:{port}", "--remote-auth-token-env", "CODEX_GUARD_CONNECTION"]
+                remote = [
+                    "--remote",
+                    f"ws://127.0.0.1:{port}",
+                    "--remote-auth-token-env",
+                    "CODEX_GUARD_CONNECTION",
+                ]
             tui = await asyncio.create_subprocess_exec(CLI, *remote, *args, env=env)
             try:
                 return await tui.wait()
