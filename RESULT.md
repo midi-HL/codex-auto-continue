@@ -63,3 +63,11 @@ GitHub MCP 可由 `python3 ../scripts/ghmcp-phone.py` 调用。认证账户是 `
 - Telegram `telegram-ready` 回执 `message_id 660` 是旧安装通知，不代表当前 provider gate 和本次部署通知已发送。当前增量交付通知尚未发送，待 GitHub 推送和读回成功后只发送一次。
 
 提前压缩仍由 thread provider 与 rollout provider 双重门控，只在 `xingchi` 两边一致时触发。本次部署没有改这个范围，也没有因当前 12zx CLI 配置而对其他站点启用提前压缩。
+
+## 2026-12-16 06:28 +08 checkpoint
+
+重置后核对确认本地工作区干净，`main` 的 `HEAD` 为 `af936df`。上一轮末尾的 `git commit` 工具调用已成功完成，退出码为 0；本次继续先查询了 GitHub 分支，结果为空，确认仓库创建后尚未推送。
+
+已用 Git 的原始提交历史推送到公开仓库 `midi-HL/codex-auto-continue` 的 `main`，保留项目提交链，没有用文件快照重建历史。GitHub MCP `list_commits` 读回最新 SHA `af936df23b40b10385ec31bc4dc88b72e8ac2374`，后续提交链中包含 `2177e254`、`5b50e08a`、`ae43b2f4`、`92979b36`。`RESULT.md` 远端 blob SHA 为 `14ac28a94e41fa4614c227e40872f214f2f465d0`，与本地 `git hash-object RESULT.md` 完全一致。
+
+推送前对全部 24 个已跟踪文件（合计 170,580 字节）进行公开文件扫描，通过。未跟踪/忽略的 `GOAL.md`、`.lab/`、缓存与原始 rollout 未上传。尚需把本次公开推送读回证据和最终 Telegram 回执补进本文件，再提交并同步最后一个记录提交。
