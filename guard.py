@@ -4,16 +4,17 @@ import asyncio
 import contextlib
 import json
 import os
-from pathlib import Path
 import secrets
 import shutil
-import sys
 import subprocess
+import sys
 import tempfile
 import time
+from pathlib import Path
 
-from history import Rollout
 from websockets.asyncio.server import serve
+
+from history import Rollout, provider_allows_auto_compact
 
 if os.name != "nt":
     from websockets.asyncio.server import unix_serve
@@ -56,6 +57,7 @@ class Bridge:
         self.ws, self.proc = ws, proc
         self.pending = {}
         self.threads = {}
+        self.providers = {}
         self.active = set()
         self.gates = {}
         self.seen = set()
@@ -102,11 +104,15 @@ class Bridge:
         tid = thread.get("id")
         if not tid or not thread.get("path"):
             return
+        self.set_provider(tid, thread.get("modelProvider"))
         path = Path(thread["path"]).resolve()
         if path.suffix != ".jsonl" or not path.is_relative_to(ROOT / "sessions"):
             return
         if tid not in self.threads or self.threads[tid].path != path:
             self.threads[tid] = Rollout(path, tid)
+
+    def set_provider(self, tid, provider):
+        self.providers[tid] = provider if isinstance(provider, str) else None
 
     async def start(self, packet):
         params = packet["params"]
@@ -122,13 +128,23 @@ class Bridge:
             # New threads may not have a path until the first user input.
             path = next((ROOT / "sessions").glob(f"*/*/*/rollout-*-{tid}.jsonl"), None)
             if path:
-                self.register(dict(id=tid, path=path))
+                self.register({"id": tid, "path": path})
                 roll = self.threads.get(tid)
+        # This feature is intentionally limited to Xingchi. The model provider
+        # reported for the active app-server thread and the rollout must agree.
+        if roll and self.providers.get(tid) != "xingchi":
+            await self.submit(packet)
+            return
         if roll and roll.path.exists():
             try:
                 valid = roll.refresh()
             except (OSError, ValueError, TypeError, KeyError, AttributeError):
                 return await self.reject(packet, "cannot verify rollout")
+            if not provider_allows_auto_compact(
+                self.providers.get(tid), roll.model_provider
+            ):
+                await self.submit(packet)
+                return
             w = roll.window
             reason = w.reason(LIMIT, TOKEN_LIMIT)
             audit(
@@ -279,6 +295,9 @@ class Bridge:
         tid = params.get("threadId")
         if method == "thread/started":
             self.register(params.get("thread") or {})
+        if method == "thread/settings/updated":
+            settings = params.get("threadSettings") or {}
+            self.set_provider(tid, settings.get("modelProvider"))
         turn = params.get("turn") or {}
         if method == "turn/started":
             self.active.add(tid)
@@ -385,7 +404,7 @@ async def main(args):
                 asyncio.create_task(bridge.server()),
             ]
             try:
-                done, rest = await asyncio.wait(
+                done, _pending = await asyncio.wait(
                     tasks, return_when=asyncio.FIRST_COMPLETED
                 )
                 for task in done:
@@ -399,7 +418,7 @@ async def main(args):
                 await shutdown(proc)
 
         path = str(Path(tmp) / "rpc")
-        opts = dict(max_size=128 << 20, ping_interval=None)
+        opts = {"max_size": 128 << 20, "ping_interval": None}
         listener = (
             serve(attach, "127.0.0.1", 0, **opts)
             if token

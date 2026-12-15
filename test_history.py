@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from history import Rollout, Window
+from history import Rollout, Window, provider_allows_auto_compact
 
 
 def call(cid, name="read_status", kind="function_call", **args):
@@ -55,7 +55,40 @@ def compaction(
     }
 
 
-META = {"type": "session_meta", "payload": {"id": "thread"}}
+META = {
+    "type": "session_meta",
+    "payload": {"id": "thread", "model_provider": "xingchi"},
+}
+
+
+class ProviderScopeTests(unittest.TestCase):
+    def test_requires_both_thread_and_rollout_to_name_xingchi(self):
+        self.assertTrue(provider_allows_auto_compact("xingchi", "xingchi"))
+        for thread, rollout in (
+            (None, "xingchi"),
+            ("", "xingchi"),
+            ("12zx", "xingchi"),
+            ("freegg", "xingchi"),
+            ("xingchi", None),
+            ("xingchi", "12zx"),
+        ):
+            with self.subTest(thread=thread, rollout=rollout):
+                self.assertFalse(provider_allows_auto_compact(thread, rollout))
+
+    def test_rollout_provider_is_read_from_verified_session_meta(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "rollout.jsonl"
+            rollout = Rollout(path, "thread")
+            rollout.record(META)
+            self.assertEqual(rollout.model_provider, "xingchi")
+            with self.assertRaises(ValueError):
+                rollout.record(
+                    {
+                        "type": "session_meta",
+                        "payload": {"id": "other", "model_provider": "12zx"},
+                    }
+                )
+            self.assertEqual(rollout.model_provider, "xingchi")
 
 
 class CountingTests(unittest.TestCase):

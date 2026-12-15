@@ -29,6 +29,12 @@ UNFINISHED = {
     "queued",
     "requires_action",
 }
+AUTO_COMPACT_PROVIDER = "xingchi"
+
+
+def provider_allows_auto_compact(thread_provider, rollout_provider):
+    """Fail closed unless the thread and its rollout both name Xingchi."""
+    return thread_provider == rollout_provider == AUTO_COMPACT_PROVIDER
 
 
 def _poll_target(item):
@@ -233,6 +239,7 @@ class Rollout:
         self.window = Window()
         self.compactions = 0
         self.valid = False
+        self.model_provider = None
         self.last_complete = None
         self.running = False
         self.summary_ok = False
@@ -263,6 +270,8 @@ class Rollout:
             if self.valid or not self.thread or obj.get("id") != self.thread:
                 raise ValueError("unexpected rollout identity")
             self.valid = True
+            provider = obj.get("model_provider")
+            self.model_provider = provider if isinstance(provider, str) else None
         elif kind == "compacted":
             self.compactions += 1
             if self._candidate:

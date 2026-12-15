@@ -4,6 +4,5 @@ __pycache__/
 *.pyc
 GOAL.md
 REPORT.md
-RESULT.md
 build/
 dist/
