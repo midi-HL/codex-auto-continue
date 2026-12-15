@@ -1,0 +1,5 @@
+{"ts": "2026-12-15T10:24:28+00:00", "event": "prepare", "model": "gpt-6.3-astra", "effort": "max", "endpoint": "https://api.xingchiapi.com/v1", "retries": 0, "ephemeral": true}
+{"ts": "2026-12-15T10:24:31+00:00", "event": "thread_ok", "model": "gpt-6.3-astra", "effort": "max"}
+{"ts": "2026-12-15T10:24:31+00:00", "event": "submitting_once"}
+{"ts": "2026-12-15T10:24:36+00:00", "event": "usage", "input_tokens": 17244, "output_tokens": 10}
+{"ts": "2026-12-15T10:24:36+00:00", "event": "terminal", "status": "completed", "exact_echo": true, "tools": 0, "passed": true, "http_status": null}

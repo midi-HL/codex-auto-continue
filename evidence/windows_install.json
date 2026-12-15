@@ -1,0 +1,27 @@
+{
+  "time_utc": "2026-12-15T10:31:18Z",
+  "transport": "SSH and hidden Windows child processes",
+  "desktop_started": false,
+  "cli": "0.177.4",
+  "guard_commit": "7c38811",
+  "mode": "user-invoked isolated CLI with direct provider",
+  "remote_sha256": {
+    "guard.py": "eee23c19d16c14a5750da0cdc58d5405bdca9ec5013f055d081c54f04a6f4f3b",
+    "history.py": "15e8395cafbbb5d128c07cdd77d7bd609185288326f8747f5ee38ec3e92c0335",
+    "start.py": "7c7193a8ed89823d961dc9f36a6d2494291ad66d46da64ae60997a7a0a4dae9c",
+    "codex-auto.cmd": "f71819226a23674e5f8a37fc975a6357507bce658afbbeef8fc5eaf432d965bd",
+    "home/config.toml": "f90128eca655c9e0171acd2b4246199f4686a429c7356bcb024eda768455d3c6"
+  },
+  "launcher_check": {
+    "command": "codex-auto.cmd --check",
+    "exit": 0,
+    "profile": "direct",
+    "model": "gpt-6.3-astra",
+    "runs": 90,
+    "websockets": "16.1.1",
+    "network_requests": 0
+  },
+  "test_history": {"exit": 0, "tests": 26, "elapsed_seconds": 0.210},
+  "live_probe": "windows_direct.jsonl",
+  "desktop_and_windows_interactive_tui": "untested"
+}

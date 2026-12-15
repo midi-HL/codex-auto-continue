@@ -1,0 +1,22 @@
+model = "gpt-6.3-astra"
+model_provider = "xingchi"
+model_reasoning_effort = "max"
+check_for_update_on_startup = false
+
+[model_providers.xingchi]
+name = "Xingchi direct"
+base_url = "https://api.xingchiapi.com/v1"
+env_key = "OPENAI_API_KEY"
+wire_api = "responses"
+request_max_retries = 0
+stream_max_retries = 0
+
+[tui]
+notifications = false
+
+[features]
+hooks = false
+plugins = false
+
+[analytics]
+enabled = false
