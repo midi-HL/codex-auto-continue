@@ -23,3 +23,32 @@
 验证：30 项离线单测通过，Ruff 和 Python 编译检查通过。proxy_lab/verify.py --check 的 43 个已保存检查点全部通过。模拟 Codex TUI provider=xingchi、rollout=xingchi 时触发 90 段压缩并只提交一次续聊。其他/未知/冲突 provider 和切换到 12zx 的设置通知均不触发压缩。未发起新的真实模型请求。
 
 当前需做：完成公开文件及 Linux installer 审查；提交 provider 门控和 README、安装脚本、RESULT；以 SSH 后台把更新后的 guard.py、history.py 部署到两台既有安装，并验证哈希/本地 --check（不启动 GUI、不发模型请求）；用 GitHub MCP 创建或更新公开仓库并读回验证。Telegram 回执已存在，避免对相同内容重发。
+
+## 2026-12-16 01:05 +08 checkpoint
+
+重置后重新核对完成。Git HEAD 为 `5b50e08`，工作区干净。提交已包含 Xingchi provider 双重门控、provider 切换事件处理、Linux/Windows 用法文档、Linux installer、脱敏 checkpoint 和 31 项测试。Telegram 仍只有既有回执 `660`，没有重发。GitHub 仓库尚未创建，Git remote 为空。未做新的模型调用或依赖安装。
+
+最终回归已通过：
+- `ruff check guard.py history.py test_history.py test_guard.py windows/*.py proxy_lab/verify.py`
+- `python -m unittest -v test_history test_guard`，31 项通过
+- `python -B proxy_lab/verify.py --check`，43 个已保存代理检查点通过
+- Python 编译检查、`bash -n install-local.sh`、`git diff --check`
+- 最终代码 provider-gate 集成样本 90 段→0 段，模拟摘要后只提交一次原请求，4 项合成状态正确，0 新工具调用
+
+本机和 Windows 部署仍是旧版 `7c38811`，未更新。当前 CLI 隧道指向 12zx，不用此会话做新模型测试。笔记本可用 `ssh-laptop.sh` 后台连接，但刚才用不兼容的 Windows 命令壳检查文件列表失败，没有修改远端。需用 `cmd /c` 或正确 PowerShell 调用先读取实际路径/哈希；只有确认目标文件确实为旧版后才覆盖，保持不弹窗、不启动 GUI。部署后写回两个远端的 SHA 和 `--check` 结果。
+
+GitHub MCP 可由 `python3 ../scripts/ghmcp-phone.py` 调用。认证账户是 `midi-HL`，此前复核仓库搜索返回 0 个同名仓库，未创建。继续发布前重查一次现状。公开仓库名 `codex-auto-continue`，明确 `private=false`，只推送已提交的公开源码、文档和 `evidence/`，绝不包含 `GOAL.md`、`.lab/`、原始 rollout、密钥或设备路径。创建后推送并读回主要文件和提交 SHA。
+
+通知方面，原安装结果 Telegram 已发，不重复。provider gate 与当前新版本交付可单独发送一条更新，必须先看最新回执记录以免重复。模拟器按原排队规则，不要自行启动；笔记本始终只走 SSH 后台，不开桌面窗口。
+
+## 2026-12-16 04:47 +08 checkpoint
+
+本次重置后先做只读恢复核对，未重复发布、部署、发消息、装包或模型请求。工作区确认仍为 `main`，HEAD `5b50e08`，未提交项只有本文件和 `install-local.sh`。没有活动的安装器、发布器或 Codex 测试进程。
+
+已核实的部署状态：本机入口 `~/.local/bin/codex-auto` 指向版本 `701ab878d94cb428`，其中 `guard.py`、`history.py`、`requirements.txt` 与当前源一致，隔离 venv 可导入 `websockets 16.1.1`。旧版 `~/.local/share/codex-auto/7c38811` 仍保留。辰星笔记本通过 SSH 后台只读核验仍是旧版 `7c38811`，当前没有相关进程，没有打开窗口或模拟器。
+
+安装器审查已补强。联网 pip 失败时仍可复用显式 `CODEX_AUTO_WEBSOCKETS_SOURCE` 或本机旧安装中的 websockets 副本，版本读取同时支持上游 `tag = version = commit` 和 `__version__` 两种格式，并在复制后由 venv 实际导入校验 14.x–16.x。隔离临时 HOME、`PIP_NO_INDEX=1` 的安装回退实测成功，复用了 16.1.1，未改现有入口。
+
+当前离线验证：`.lab/venv/bin/ruff check ...` 通过，`python -m unittest -v test_history test_guard` 31 项通过，`proxy_lab/verify.py --check` 的 43 个保存检查点通过，Python 编译检查、`bash -n install-local.sh`、`git diff --check` 通过。未进行新的真实模型调用。
+
+仍待完成的原计划事项：提交本次安装器和交接文档修改；随后仅在确认目标仍为旧版后，用 SSH 后台把新源码部署到笔记本并运行本地 `--check`，不启动 GUI；最后通过已有 GitHub MCP 创建公开仓库并读回提交和文件，发送一条包含新交付状态的 Telegram 更新。GitHub 当前无 remote、无 tag、无本地发布记录，因此这些动作尚未重复执行。

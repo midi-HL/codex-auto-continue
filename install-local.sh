@@ -39,8 +39,41 @@ else
   trap cleanup EXIT
   cp "$source_dir/guard.py" "$source_dir/history.py" "$source_dir/requirements.txt" "$temporary/"
   "$python" -m venv "$temporary/venv"
-  "$temporary/venv/bin/python" -m pip install --disable-pip-version-check --requirement "$temporary/requirements.txt"
-  "$temporary/venv/bin/python" -c 'import websockets'
+  if ! "$temporary/venv/bin/python" -m pip install --disable-pip-version-check --retries 0 --timeout 8 --requirement "$temporary/requirements.txt"; then
+    package="${CODEX_AUTO_WEBSOCKETS_SOURCE:-}"
+    if [[ -z "$package" ]]; then
+      version_file="$(find "$data_home/codex-auto" -type f -path '*/websockets/version.py' -print -quit 2>/dev/null || true)"
+      [[ -z "$version_file" ]] || package="${version_file%/version.py}"
+    fi
+    if [[ -z "$package" || ! -f "$package/version.py" ]]; then
+      printf '%s\n' 'Install websockets>=14,<17 or make a verified local copy available.' >&2
+      exit 1
+    fi
+    version="$("$temporary/venv/bin/python" - "$package/version.py" <<'PYVERSION'
+import re
+import sys
+
+text = open(sys.argv[1], encoding="utf-8").read()
+for pattern in (
+    r"^\s*tag\s*=\s*version\s*=\s*commit\s*=\s*[\"']([0-9][0-9.]*)[\"']",
+    r"^\s*__version__\s*=\s*[\"']([0-9][0-9.]*)[\"']",
+):
+    match = re.search(pattern, text, re.MULTILINE)
+    if match:
+        print(match.group(1))
+        break
+PYVERSION
+)"
+    if [[ ! "$version" =~ ^(14|15|16)\.[0-9]+(\.[0-9]+)?$ ]]; then
+      printf 'Unsupported local websockets version: %s\n' "${version:-unknown}" >&2
+      exit 1
+    fi
+    site_packages="$("$temporary/venv/bin/python" -c 'import site; print(site.getsitepackages()[0])')"
+    mkdir -p "$site_packages"
+    cp -a -- "$package" "$site_packages/websockets"
+    printf 'Reused local websockets %s\n' "$version"
+  fi
+  "$temporary/venv/bin/python" -c 'import websockets; v=tuple(int(x) for x in websockets.__version__.split(".")[:2]); assert (14, 0) <= v < (17, 0), websockets.__version__'
   mv -- "$temporary" "$release"
   temporary=""
   trap - EXIT
